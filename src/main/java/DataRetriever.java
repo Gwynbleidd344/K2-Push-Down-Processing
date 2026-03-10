@@ -46,7 +46,7 @@ public class DataRetriever {
         try (Connection connection = dbConnection.getConnection();
                 PreparedStatement preparedStatement = connection.prepareStatement(sql);
                 ResultSet rs = preparedStatement.executeQuery()) {
-            while (rs.next()) {
+            if(rs.next()) {
                 vendu.setGETZ(rs.getInt("GETZ"));
                 vendu.setPRIDE(rs.getInt("PRIDE"));
                 vendu.setLACETTI(rs.getInt("LACETTI"));
@@ -69,7 +69,7 @@ public class DataRetriever {
         try (Connection connection = dbConnection.getConnection();
                 PreparedStatement preparedStatement = connection.prepareStatement(sql);
                 ResultSet rs = preparedStatement.executeQuery()) {
-            while (rs.next()) {
+            if(rs.next()) {
                 return rs.getDouble("prixTotalKIA");
             }
             return 0.0;
